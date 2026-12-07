@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import Header from "@/components/Header";
 import SkyBackground from "@/components/SkyBackground";
 import { ThemeProvider } from "@/components/theme-provider";
+import { Toaster } from "sonner";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -17,6 +18,7 @@ const geistSans = Geist({
   variable: "--font-sans",
   subsets: ["latin"],
 });
+
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
@@ -24,7 +26,9 @@ const geistMono = Geist_Mono({
 
 export default function RootLayout({
   children,
-}: { children: React.ReactNode }) {
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html
       lang="vi"
@@ -41,6 +45,7 @@ export default function RootLayout({
               © {new Date().getFullYear()} Portfolio cá nhân
             </footer>
           </div>
+          <Toaster position="top-right" richColors duration={3000} />
         </ThemeProvider>
       </body>
     </html>
