@@ -1,18 +1,11 @@
 
-'use client';
-
-import { useRepos } from '@/hooks/useRepos';
-import { RepoSkeleton } from './RepoSkeleton';
+import type { GitHubRepo } from '@/lib/github';
 
 type Props = {
-  username: string;
+  repos: GitHubRepo[];
 };
 
-export function GitHubRepos({ username }: Props) {
-  const { repos, loading, error } = useRepos(username);
-
-  if (loading) return <RepoSkeleton />;
-  if (error) return <p role="alert">Lỗi tải repo: {error}</p>;
+export function GitHubRepos({ repos }: Props) {
   if (repos.length === 0) return <p>Chưa có repo.</p>;
 
   return (
