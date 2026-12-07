@@ -1,19 +1,9 @@
-const projects = [
-  "Dual-TSST P300 EEG Classifier",
-  "ECU Config Verification App",
-  "PRINT2LEARN Storefront",
-  "Finance Planner",
-];
+import ProjectList from "@/components/ProjectList";
 
 export default function ProjectsPage() {
   return (
-    <main>
-      <h1>Dự án</h1>
-      <ul>
-        {projects.map((name, index) => (
-          <li key={index}>{name}</li>
-        ))}
-      </ul>
+    <main className="mx-auto w-full max-w-6xl px-4">
+      <ProjectList />
     </main>
   );
 }
