@@ -1,5 +1,7 @@
+'use client';
 import Link from "next/link";
 import ProfilePhoto from "@/components/ProfilePhoto";
+import { Hand } from 'pulsoicon-react';
 
 export default function Hero() {
   return (
@@ -9,20 +11,21 @@ export default function Hero() {
     >
       <div className="max-w-xl text-center md:text-left">
         <span className="inline-flex items-center gap-2 rounded-full border border-sky-200 bg-white/60 px-4 py-2 text-sm font-semibold text-sky-800 shadow-sm dark:border-slate-700 dark:bg-slate-800/70 dark:text-sky-300">
-          <span className="h-2 w-2 rounded-full bg-emerald-400" />
+          <Hand size={16} className="text-sky-500 dark:text-sky-400" />
           Welcome to my portfolio
         </span>
 
         <h1 className="mt-5 text-4xl font-extrabold leading-tight tracking-tight text-slate-800 sm:text-5xl lg:text-6xl dark:text-white">
-          Chào mừng đến với
+          Xin chào mọi người
           <span className="mt-2 block text-sky-600 dark:text-sky-400">
-            không gian dự án của mình!
+            Mình là Nguyễn Thị Mai Linh
           </span>
         </h1>
 
         <p className="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-300">
-          Mình là Nguyễn Thị Mai Linh.
           Hiện đang là sinh viên năm 4 - Vật lý Tin học - Trường Đại học Khoa học Tự nhiên.
+          <br />
+          Mình cũng đang là Associate tại Bosch Global Software Technologies Vietnam với vai trò là một Software Engineer.
         </p>
 
         <div className="mt-7 flex flex-wrap gap-4">

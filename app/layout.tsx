@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     default: "Portfolio cá nhân",
     template: "%s | Portfolio cá nhân",
   },
-  description: "https://github.com/mailinh21042005-rgb",
+  description: "Portfolio cá nhân - Giới thiệu bản thân và các dự án.",
 };
 
 const geistSans = Geist({
@@ -36,16 +36,36 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable}`}
     >
       <body>
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+        >
           <div className="relative isolate flex min-h-screen flex-col overflow-x-clip">
+            {/* Animated background */}
             <SkyBackground />
-            <Header />
-            <div className="relative z-10 flex-1">{children}</div>
+
+            {/* Header */}
+            <div className="relative z-10">
+              <Header />
+            </div>
+
+            {/* Main content */}
+            <main className="relative z-10 flex-1">
+              {children}
+            </main>
+
+            {/* Footer */}
             <footer className="relative z-10 border-t border-border p-4 text-center text-sm text-muted-foreground">
               © {new Date().getFullYear()} Portfolio cá nhân
             </footer>
           </div>
-          <Toaster position="top-right" richColors duration={3000} />
+
+          <Toaster
+            position="top-right"
+            richColors
+            duration={3000}
+          />
         </ThemeProvider>
       </body>
     </html>
