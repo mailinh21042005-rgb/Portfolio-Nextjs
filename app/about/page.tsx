@@ -1,28 +1,31 @@
 import Link from "next/link";
 import { ArrowUpRight, Atom, Code2 } from "lucide-react";
 import ProfilePhoto from "@/components/ProfilePhoto";
+import LifeTimeline from "@/components/LifeTimeline";
 
 const details = [
   {
     icon: Atom,
-    label: "Ngành học",
+    label: "Chuyên ngành",
     value: "Vật lý Tin học",
   },
   {
     icon: Code2,
     label: "Đang khám phá",
-    value: "Phát triển web",
+    value: "Điện não đồ EEG",
   },
 ];
 
 export default function AboutPage() {
   return (
     <main className="mx-auto w-full max-w-6xl px-4 py-8 sm:py-12">
+      {/* About section */}
       <section className="relative isolate overflow-hidden rounded-[2rem] border border-sky-200/70 bg-white/75 shadow-xl shadow-sky-950/5 backdrop-blur-md dark:border-slate-700 dark:bg-slate-900/75 dark:shadow-black/20">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -right-24 -top-32 -z-10 h-96 w-96 rounded-full bg-sky-300/30 blur-3xl dark:bg-sky-500/10"
         />
+
         <div className="grid items-center gap-8 px-6 py-10 sm:px-10 sm:py-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-4 lg:px-16 lg:py-16">
           <div className="relative z-10">
             <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.24em] text-sky-700 dark:text-sky-300">
@@ -33,9 +36,9 @@ export default function AboutPage() {
               </span>
             </p>
 
-            <h1 className="mt-7 text-5xl font-black leading-[0.98] tracking-tight text-slate-900 sm:text-6xl lg:text-7xl dark:text-white">
+            <h1 className="mt-7 font-allura text-6xl font-normal leading-tight tracking-wide text-slate-900 sm:text-7xl lg:text-8xl dark:text-white">
               Xin chào,
-              <span className="mt-2 block font-medium italic text-sky-600 dark:text-sky-400">
+              <span className="mt-2 block text-sky-600 dark:text-sky-400">
                 mình là Linh.
               </span>
             </h1>
@@ -63,14 +66,17 @@ export default function AboutPage() {
               aria-hidden="true"
               className="absolute h-64 w-64 rounded-full border border-dashed border-sky-400/40 sm:h-80 sm:w-80"
             />
+
             <div className="relative z-10">
               <ProfilePhoto />
             </div>
+
             <p className="absolute bottom-1 right-0 max-w-36 text-right font-mono text-[10px] uppercase leading-5 tracking-[0.2em] text-slate-400 sm:bottom-4 sm:right-6 dark:text-slate-500">
-              Tò mò
+              Từ tò mò
               <br />
-              rồi bắt đầu
+              rồi dần khám phá
             </p>
+
             <span
               aria-hidden="true"
               className="absolute left-2 top-10 size-2 rounded-full bg-amber-400 shadow-[0_0_18px_4px_rgba(251,191,36,0.3)] sm:left-10 sm:top-16"
@@ -82,15 +88,15 @@ export default function AboutPage() {
           {details.map(({ icon: Icon, label, value }, index) => (
             <div
               key={label}
-              className={`flex items-center gap-4 px-6 py-5 sm:px-10 lg:px-16 ${
-                index === 0
+              className={`flex items-center gap-4 px-6 py-5 sm:px-10 lg:px-16 ${index === 0
                   ? "border-b border-sky-100/80 sm:border-b-0 sm:border-r dark:border-slate-700"
                   : ""
-              }`}
+                }`}
             >
               <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-white text-sky-600 shadow-sm dark:bg-slate-800 dark:text-sky-300">
                 <Icon aria-hidden="true" className="size-5" />
               </span>
+
               <span>
                 <span className="block text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   {label}
@@ -103,6 +109,9 @@ export default function AboutPage() {
           ))}
         </div>
       </section>
+
+      {/* Life timeline */}
+      <LifeTimeline />
     </main>
   );
 }

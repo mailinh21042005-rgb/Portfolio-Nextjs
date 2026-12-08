@@ -21,7 +21,7 @@ export default function Hero() {
           </span>
 
           <h1 className="mt-5 text-4xl font-extrabold leading-tight tracking-tight text-slate-800 sm:text-5xl lg:text-6xl dark:text-white">
-            Xin chào mọi người
+            Hello everyone,
             <span className="mt-2 block text-sky-600 dark:text-sky-400">
               Mình là Nguyễn Thị Mai Linh
             </span>
