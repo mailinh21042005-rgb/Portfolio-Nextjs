@@ -3,17 +3,22 @@ import { GitHubRepos } from '@/components/GithubRepos';
 import { getRepos } from '@/lib/github';
 
 export default async function GitHubPage() {
-  try {
-    const repos = await getRepos('mailinh21042005-rgb');
+  let result:
+    | { ok: true; repos: Awaited<ReturnType<typeof getRepos>> }
+    | { ok: false };
 
-    return (
-      <GitHubRepos repos={repos} />
-    );
+  try {
+    result = {
+      ok: true,
+      repos: await getRepos('mailinh21042005-rgb'),
+    };
   } catch {
-    return (
-      <p role="alert">
-        Lỗi tải GitHub repositories. Vui lòng thử lại sau.
-      </p>
-    );
+    result = { ok: false };
   }
+
+  if (!result.ok) {
+    return <p role="alert">Lỗi tải GitHub repositories. Vui lòng thử lại sau.</p>;
+  }
+
+  return <GitHubRepos repos={result.repos} />;
 }
