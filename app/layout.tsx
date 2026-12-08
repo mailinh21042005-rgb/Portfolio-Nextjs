@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Allura } from "next/font/google";
 import Header from "@/components/Header";
@@ -24,6 +23,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://portfolionextjs-puce.vercel.app"),
   title: {
     default: "Portfolio cá nhân",
     template: "%s | Portfolio cá nhân",

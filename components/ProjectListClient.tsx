@@ -1,7 +1,7 @@
-
 'use client';
 
 import { useMemo, useState } from 'react';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import ProjectCard from '@/components/ProjectCard';
 import { TagFilter } from '@/components/TagFilter';
 import type { Project } from '@/lib/projects';
@@ -11,15 +11,45 @@ type Props = {
 };
 
 export default function ProjectListClient({ projects }: Props) {
-  const [activeTag, setActiveTag] = useState('Tất cả');
+  const searchParams = useSearchParams();
+  const router = useRouter();
+  const pathname = usePathname();
   const [searchQuery, setSearchQuery] = useState('');
 
   const tags = useMemo(
-    () => Array.from(
-      new Set(projects.flatMap((project) => project.tags))
-    ),
+    () =>
+      Array.from(
+        new Set(projects.flatMap((project) => project.tags))
+      ),
     [projects]
   );
+
+  // Đọc ?tag=... từ URL; nếu không có hoặc tag không hợp lệ thì về 'Tất cả'
+  const activeTag = useMemo(() => {
+    const tagParam = searchParams.get('tag');
+    if (!tagParam) return 'Tất cả';
+
+    const matchedTag = tags.find(
+      (tag) => tag.toLowerCase() === tagParam.toLowerCase()
+    );
+    return matchedTag ?? 'Tất cả';
+  }, [searchParams, tags]);
+
+  // Cập nhật URL mỗi khi bấm chọn tag ở TagFilter
+  const handleTagChange = (nextTag: string) => {
+    const params = new URLSearchParams(searchParams.toString());
+
+    if (nextTag === 'Tất cả') {
+      params.delete('tag');
+    } else {
+      params.set('tag', nextTag);
+    }
+
+    const query = params.toString();
+    router.replace(query ? `${pathname}?${query}` : pathname, {
+      scroll: false,
+    });
+  };
 
   const visibleProjects = useMemo(() => {
     const keyword = searchQuery.trim().toLowerCase();
@@ -38,15 +68,6 @@ export default function ProjectListClient({ projects }: Props) {
 
   return (
     <section id="projects" className="scroll-mt-24 py-12">
-      <h1 className="text-3xl font-extrabold text-slate-800 dark:text-white">
-        Dự án
-      </h1>
-
-      <p className="mt-2 text-slate-600 dark:text-slate-300">
-        Một số dự án mình đã thực hiện.
-      </p>
-
-      {/* Thanh tìm kiếm tên dự án */}
       <div className="relative mt-6">
         <input
           type="search"
@@ -58,14 +79,12 @@ export default function ProjectListClient({ projects }: Props) {
         />
       </div>
 
-      {/* Thanh lọc theo tag */}
       <TagFilter
         tags={tags}
         active={activeTag}
-        onChange={setActiveTag}
+        onChange={handleTagChange}
       />
 
-      {/* Danh sách dự án */}
       {visibleProjects.length > 0 ? (
         <ul className="mt-6 grid list-none grid-cols-1 gap-5 p-0 md:grid-cols-2">
           {visibleProjects.map((project) => (
