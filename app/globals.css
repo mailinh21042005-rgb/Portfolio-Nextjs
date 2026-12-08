@@ -1,6 +1,9 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@theme inline {
+  --font-allura: var(--font-allura-variable);
+}
 
 @custom-variant dark (&:is(.dark *));
 

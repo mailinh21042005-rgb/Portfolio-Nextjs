@@ -18,9 +18,12 @@ export default function Header() {
       >
         <Link
           href="/"
-          className="text-lg font-extrabold text-slate-800 dark:text-white"
+          className="font-allura text-5xl font-normal tracking-wide
+            text-sky-800 transition-colors
+            hover:text-violet-600
+            dark:text-sky-300 dark:hover:text-violet-300"
         >
-          Mai Linh
+          Mai Linh<span className="text-violet-500">.</span>
         </Link>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-medium">
           {links.map((link) => (

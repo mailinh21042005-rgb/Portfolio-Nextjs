@@ -5,6 +5,13 @@ import SkyBackground from "@/components/SkyBackground";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "sonner";
 import "./globals.css";
+import { Allura } from "next/font/google";
+
+const allura = Allura({
+  variable: "--font-allura-variable",
+  subsets: ["latin"],
+  weight: "400",
+});
 
 export const metadata: Metadata = {
   title: {
@@ -33,7 +40,7 @@ export default function RootLayout({
     <html
       lang="vi"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable}`}
+      className={`${geistSans.variable} ${geistMono.variable} ${allura.variable}`}
     >
       <body>
         <ThemeProvider
